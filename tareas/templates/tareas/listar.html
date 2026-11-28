@@ -7,11 +7,8 @@
             {% for tarea in tareas %}
                 <li>
                     {{tarea.id}} - {{tarea.descripcion}}
-                    {%if tarea.completada %}
-                        <span class="estado completada">Completada</span>
-                    {% else %}
-                        <span class="estado pendiente">Pendiente</span>
-                    {% endif %}
+                    <span class="estado {{ tarea.estado }}">{{tarea.get_estado_display }}</span>
+                    <small>{{ tarea.creado_en|date:"d/m/Y H:i" }}</small>
                 </li>
             {% endfor %}
         </ul>
