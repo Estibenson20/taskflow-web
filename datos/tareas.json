@@ -1,0 +1,17 @@
+[
+  {
+    "id": 1,
+    "descripcion": "Preparar",
+    "completada": true
+  },
+  {
+    "id": 2,
+    "descripcion": "Revisar pull request",
+    "completada": false
+  },
+  {
+    "id": 3,
+    "descripcion": "Preparar demo",
+    "completada": false
+  }
+]

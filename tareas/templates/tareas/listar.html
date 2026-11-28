@@ -1,0 +1,21 @@
+{% extends "tareas/base.html" %}
+
+{% block content %}
+    <h2>Tareas del sprint</h2>
+    {% if tareas %} 
+        <ul>
+            {% for tarea in tareas %}
+                <li>
+                    {{tarea.id}} - {{tarea.descripcion}}
+                    {%if tarea.completada %}
+                        <span class="estado completada">Completada</span>
+                    {% else %}
+                        <span class="estado pendiente">Pendiente</span>
+                    {% endif %}
+                </li>
+            {% endfor %}
+        </ul>
+    {% else %}
+        <p>No hay tareas disponibles.</p>
+    {% endif %}
+{% endblock %}

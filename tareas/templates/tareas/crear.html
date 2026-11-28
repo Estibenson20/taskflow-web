@@ -1,0 +1,16 @@
+{% extends "tareas/base.html" %}
+
+{% block content %}
+    <h2>Nueva tarea</h2>
+        {% if error %}
+            <p class="error">{{ error }}</p>
+        {% endif %}
+    <form method="post">
+       {% csrf_token %}
+        <label for="descripcion">Descripción:</label>
+        <input type="text" id="descripcion" name="descripcion">
+        <button type="submit">Guardar</button>
+    </form>
+
+    <p><a href="{% url 'listar' %}">Volver al listado</a></p>
+{% endblock %}
