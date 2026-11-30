@@ -12,3 +12,10 @@ class TareaSerializer(serializers.ModelSerializer):
         model = Tarea
         fields = ["id", "descripcion", "estado", "creado_en"]
         read_only_fields = ["id", "creado_en"]
+
+    def validate_descripcion(self, valor: str) -> str:
+        """La descripción debe tener al menos 3 caracteres (sin contar espacios a los lados)."""
+        limpio = valor.strip()
+        if len(limpio) < 3:
+            raise serializers.ValidationError("La descripción debe tener al menos 3 caracteres.")
+        return limpio

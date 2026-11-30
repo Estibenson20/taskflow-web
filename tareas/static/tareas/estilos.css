@@ -22,7 +22,7 @@ header h1 {
 }
 
 nav a {
-    color: #ebe71b;
+    color: #fbbf24;
     text-decoration: none;
     margin-right: 12px;
 }
@@ -91,4 +91,115 @@ button {
     background-color: #fee2e2;
     padding: 8px;
     border-radius: 4px;
+}
+
+/* ===== Mejoras interactivas (JavaScript) ===== */
+
+/* Lo que JavaScript oculta con "hidden" debe ocultarse siempre */
+[hidden] {
+    display: none !important;
+}
+
+/* B. Contadores */
+.contadores {
+    display: flex;
+    gap: 12px;
+    margin-bottom: 16px;
+}
+
+.contador {
+    flex: 1;
+    background-color: #f4f6f8;
+    border-radius: 8px;
+    padding: 10px;
+    text-align: center;
+    font-size: 13px;
+    color: #555555;
+}
+
+.contador strong {
+    display: block;
+    font-size: 24px;
+    color: #1f2937;
+}
+
+/* A. Buscador */
+#buscador {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 10px;
+    border: 1px solid #cccccc;
+    border-radius: 6px;
+    margin-bottom: 8px;
+}
+
+/* Filtros por estado (consultan la API) */
+.filtros {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 12px;
+}
+
+.filtro {
+    background-color: #e5e7eb;
+    color: #1f2937;
+    padding: 6px 12px;
+    font-size: 13px;
+}
+
+.filtro.activo {
+    background-color: #1f2937;
+    color: white;
+}
+
+/* C. Tareas con botones */
+.tarea {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    transition: opacity 0.3s, transform 0.3s;
+}
+
+.tarea:hover {
+    background-color: #f9fafb;
+}
+
+.acciones button {
+    padding: 4px 10px;
+    font-size: 12px;
+    margin-left: 4px;
+}
+
+.btn-cambiar {
+    background-color: #059669;
+}
+
+.btn-eliminar {
+    background-color: #dc2626;
+}
+
+/* D. Animación al eliminar */
+.tarea.saliendo {
+    opacity: 0;
+    transform: translateX(30px);
+}
+
+/* D. Aviso flotante */
+.aviso {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    padding: 12px 18px;
+    border-radius: 6px;
+    color: white;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+}
+
+.aviso.exito {
+    background-color: #059669;
+}
+
+.aviso.error {
+    background-color: #dc2626;
 }

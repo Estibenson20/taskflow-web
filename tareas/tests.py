@@ -94,3 +94,18 @@ class ApiTareasTests(TestCase):
         """Pedir un id que no existe responde 404."""
         respuesta = self.api.get("/api/tareas/999/")
         self.assertEqual(respuesta.status_code, 404)
+
+    def test_filtrar_por_estado(self) -> None:
+        """GET /api/tareas/?estado=completada devuelve solo las completadas."""
+        Tarea.objects.create(descripcion="Ya terminada", estado="completada")
+        respuesta = self.api.get("/api/tareas/?estado=completada")
+        self.assertEqual(respuesta.status_code, 200)
+        datos = respuesta.json()
+        self.assertEqual(len(datos), 1)
+        self.assertEqual(datos[0]["estado"], "completada")
+
+    def test_descripcion_muy_corta_responde_400(self) -> None:
+        """La validación personalizada rechaza descripciones de menos de 3 caracteres."""
+        respuesta = self.api.post("/api/tareas/", {"descripcion": "ab"}, format="json")
+        self.assertEqual(respuesta.status_code, 400)
+        self.assertIn("descripcion", respuesta.json())

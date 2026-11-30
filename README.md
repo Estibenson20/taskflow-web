@@ -56,6 +56,10 @@ Evoluciona TaskFlow 1.0 (consola) a una aplicación Django con base de datos y A
 
 Errores controlados: `400 Bad Request` si la descripción está vacía o el estado no es válido, y `404 Not Found` si la tarea no existe.
 
+Filtro por estado: `GET /api/tareas/?estado=pendiente` o `?estado=completada`. La descripción debe tener al menos 3 caracteres.
+
+La página `/tareas/` consume esta misma API con JavaScript (`tareas/static/tareas/tareas.js`): filtros, buscador, contadores, completar/reabrir y eliminar sin recargar la página.
+
 Ejemplo para crear una tarea (POST):
 ```json
 { "descripcion": "Preparar demo" }

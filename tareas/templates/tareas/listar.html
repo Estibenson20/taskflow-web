@@ -1,18 +1,39 @@
 {% extends "tareas/base.html" %}
+{% load static %}
 
 {% block content %}
     <h2>Tareas del sprint</h2>
-    {% if tareas %} 
-        <ul>
-            {% for tarea in tareas %}
-                <li>
-                    {{tarea.id}} - {{tarea.descripcion}}
-                    <span class="estado {{ tarea.estado }}">{{tarea.get_estado_display }}</span>
+
+    <div class="contadores">
+        <div class="contador">Total <strong id="total">0</strong></div>
+        <div class="contador">Pendientes <strong id="pendientes">0</strong></div>
+        <div class="contador">Completadas <strong id="completadas">0</strong></div>
+    </div>
+
+    <div class="filtros">
+        <button type="button" class="filtro activo" data-estado="">Todas</button>
+        <button type="button" class="filtro" data-estado="pendiente">Pendientes</button>
+        <button type="button" class="filtro" data-estado="completada">Completadas</button>
+    </div>
+
+    <input type="search" id="buscador" placeholder="Buscar tarea...">
+
+    {% csrf_token %}
+
+    <ul id="lista-tareas">
+        {% for tarea in tareas %}
+            <li class="tarea" data-id="{{ tarea.id }}" data-estado="{{ tarea.estado }}">
+                <div class="info">
+                    <span class="texto">{{ tarea.id }} - {{ tarea.descripcion }}</span>
+                    <span class="estado {{ tarea.estado }}">{{ tarea.get_estado_display }}</span>
                     <small>{{ tarea.creado_en|date:"d/m/Y H:i" }}</small>
-                </li>
-            {% endfor %}
-        </ul>
-    {% else %}
-        <p>No hay tareas disponibles.</p>
-    {% endif %}
+                </div>
+            </li>
+        {% endfor %}
+    </ul>
+    <p id="sin-resultados" hidden>No hay tareas para mostrar.</p>
+{% endblock %}
+
+{% block scripts %}
+    <script src="{% static 'tareas/tareas.js' %}"></script>
 {% endblock %}
