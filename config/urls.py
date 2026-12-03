@@ -18,6 +18,7 @@ from django.contrib import admin
 from django.contrib.auth import views as auth_views
 from django.urls import path, include
 from tareas.views import home
+from rest_framework.authtoken.views import obtain_auth_token
 
 urlpatterns = [
     path('admin/', admin.site.urls),
@@ -25,5 +26,6 @@ urlpatterns = [
     path('logout/', auth_views.LogoutView.as_view(), name='logout'),
     path('', home),
     path('tareas/', include('tareas.urls')),
+    path('api/token/', obtain_auth_token, name='api_token'),
     path('api/', include('tareas.api_urls')),
 ]

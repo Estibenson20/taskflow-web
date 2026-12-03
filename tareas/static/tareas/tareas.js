@@ -6,6 +6,7 @@ const API_URL = "/api/tareas/";
 const lista = document.getElementById("lista-tareas");
 const buscador = document.getElementById("buscador");
 const csrfToken = document.querySelector("[name=csrfmiddlewaretoken]").value;
+const puedeEditar = lista.dataset.autenticado === "si";
 let filtroActual = "";
 
 
@@ -62,20 +63,25 @@ function crearElementoTarea(tarea) {
     });
     const etiqueta = tarea.estado === "completada" ? "Completada" : "Pendiente";
     const textoBoton = tarea.estado === "completada" ? "Reabrir" : "Completar";
+    const creador = tarea.creado_por ? `por ${tarea.creado_por}` : "";
+    const acciones = puedeEditar
+        ? `<div class="acciones">
+               <button type="button" class="btn-cambiar">${textoBoton}</button>
+               <button type="button" class="btn-eliminar">Eliminar</button>
+           </div>`
+        : "";
 
     li.innerHTML = `
         <div class="info">
             <span class="texto"></span>
             <span class="estado ${tarea.estado}">${etiqueta}</span>
-            <small>${fecha}</small>
+            <small>${fecha} <span class="creador"></span></small>
         </div>
-        <div class="acciones">
-            <button type="button" class="btn-cambiar">${textoBoton}</button>
-            <button type="button" class="btn-eliminar">Eliminar</button>
-        </div>
+        ${acciones}
     `;
     // textContent (y no innerHTML) para la descripción: así nadie puede inyectar HTML.
     li.querySelector(".texto").textContent = `${tarea.id} - ${tarea.descripcion}`;
+    li.querySelector(".creador").textContent = creador;
     return li;
 }
 
@@ -164,5 +170,9 @@ document.querySelectorAll(".filtro").forEach((boton) => {
 });
 
 buscador.addEventListener("input", filtrarPorTexto);
+
+if (!puedeEditar) {
+    document.getElementById("aviso-sesion").hidden = false;
+}
 
 cargarTareas();

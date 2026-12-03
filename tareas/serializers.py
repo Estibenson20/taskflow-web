@@ -8,9 +8,11 @@ from .models import Tarea
 class TareaSerializer(serializers.ModelSerializer):
     """Convierte una Tarea en JSON y valida los datos que llegan para crearla o editarla."""
 
+    creado_por = serializers.ReadOnlyField(source="creado_por.username")
+
     class Meta:
         model = Tarea
-        fields = ["id", "descripcion", "estado", "creado_en"]
+        fields = ["id", "descripcion", "estado", "creado_en", "creado_por"]
         read_only_fields = ["id", "creado_en"]
 
     def validate_descripcion(self, valor: str) -> str:

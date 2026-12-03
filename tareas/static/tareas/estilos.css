@@ -224,3 +224,10 @@ button {
     font-size: 12px;
     background-color: #374151;
 }
+
+/* Aviso para visitantes sin sesión */
+.nota {
+    color: #555555;
+    font-size: 13px;
+    font-style: italic;
+}

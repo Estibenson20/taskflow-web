@@ -20,7 +20,9 @@
 
     {% csrf_token %}
 
-    <ul id="lista-tareas">
+    <p id="aviso-sesion" class="nota" hidden>Inicia sesión para completar o eliminar tareas.</p>
+
+    <ul id="lista-tareas" data-autenticado="{{ user.is_authenticated|yesno:'si,no' }}">
         {% for tarea in tareas %}
             <li class="tarea" data-id="{{ tarea.id }}" data-estado="{{ tarea.estado }}">
                 <div class="info">
