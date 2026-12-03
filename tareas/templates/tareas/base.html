@@ -13,6 +13,17 @@
             <a href="{% url 'listar' %}">Listado</a>
             <a href="{% url 'crear' %}">Nueva Tarea</a>
         </nav>
+        <div class="sesion">
+            {% if user.is_authenticated %}
+                Hola, <strong>{{ user.username }}</strong>
+                <form method="post" action="{% url 'logout' %}" class="form-salir">
+                    {% csrf_token %}
+                    <button type="submit">Cerrar sesión</button>
+                </form>
+            {% else %}
+                <a href="{% url 'login' %}">Iniciar sesión</a>
+            {% endif %}
+        </div>
     </header>
 
     <main> 

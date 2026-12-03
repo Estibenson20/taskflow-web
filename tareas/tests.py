@@ -1,8 +1,12 @@
 """Pruebas automáticas de TaskFlow Data: modelo, vistas web y API REST."""
 
 from django.test import TestCase
+
 from django.urls import reverse
+
 from rest_framework.test import APIClient
+
+from django.contrib.auth.models import User
 
 from .models import Tarea
 
@@ -30,6 +34,7 @@ class VistasWebTests(TestCase):
         respuesta = self.client.post(reverse("crear"), {"descripcion": "Preparar demo"})
         self.assertRedirects(respuesta, reverse("listar"))
         self.assertEqual(Tarea.objects.count(), 1)
+        self.assertEqual(Tarea.objects.first().creado_por, self.usuario)
 
     def test_crear_tarea_vacia_muestra_error(self) -> None:
         """Una descripción vacía no se guarda y muestra el aviso."""
@@ -38,6 +43,17 @@ class VistasWebTests(TestCase):
         self.assertContains(respuesta, "La descripción no puede estar vacía.")
         self.assertEqual(Tarea.objects.count(), 0)
 
+    def setUp(self) -> None:
+        """Antes de cada prueba: un usuario normal con sesión iniciada."""
+        self.usuario = User.objects.create_user(username="ana", password="DevNova2026!")
+        self.client.force_login(self.usuario)
+
+    def test_anonimo_es_enviado_al_login(self) -> None:
+        """Sin sesión, /tareas/nueva/ redirige al login y no crea nada."""
+        self.client.logout()
+        respuesta = self.client.post(reverse("crear"), {"descripcion": "Intruso"})
+        self.assertRedirects(respuesta, f"{reverse('login')}?next={reverse('crear')}")
+        self.assertEqual(Tarea.objects.count(), 0)
 
 class ApiTareasTests(TestCase):
     """CRUD completo de la API REST."""

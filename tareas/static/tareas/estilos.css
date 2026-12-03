@@ -203,3 +203,24 @@ button {
 .aviso.error {
     background-color: #dc2626;
 }
+
+/* Sesión de usuario */
+.sesion {
+    margin-top: 8px;
+    font-size: 14px;
+}
+
+.sesion a {
+    color: #fbbf24;
+}
+
+.form-salir {
+    display: inline;
+    margin-left: 8px;
+}
+
+.form-salir button {
+    padding: 4px 10px;
+    font-size: 12px;
+    background-color: #374151;
+}
