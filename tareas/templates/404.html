@@ -1,0 +1,7 @@
+{% extends "tareas/base.html" %}
+
+{% block content %}
+    <h2>Página no encontrada</h2>
+    <p>La dirección que buscas no existe en TaskFlow.</p>
+    <p><a href="{% url 'listar' %}">Volver al listado de tareas</a></p>
+{% endblock %}
