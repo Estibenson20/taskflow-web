@@ -4,7 +4,7 @@
 <head>
     <meta charset="UTF-8">
     <title>TaskFlow Web - DevNova</title>
-    <link rel="stylesheet" type="text/css" href="{% static 'tareas/estilos.css' %}">
+    <link rel="stylesheet" href="{% static 'tareas/estilos.css' %}">
 </head>
 <body>
     <header>
@@ -12,6 +12,8 @@
         <nav>
             <a href="{% url 'listar' %}">Listado</a>
             <a href="{% url 'crear' %}">Nueva Tarea</a>
+            <a href="{% url 'crear_sprint' %}">Nuevo Sprint</a>
+            <a href="{% url 'crear_proyecto' %}">Nuevo Proyecto</a>
         </nav>
         <div class="sesion">
             {% if user.is_authenticated %}
@@ -26,7 +28,12 @@
         </div>
     </header>
 
-    <main> 
+    <main>
+        {% if messages %}
+            {% for mensaje in messages %}
+                <p class="mensaje {{ mensaje.tags }}">{{ mensaje }}</p>
+            {% endfor %}
+        {% endif %}
         {% block content %}{% endblock %}
     </main>
 
@@ -34,4 +41,4 @@
 
     {% block scripts %}{% endblock %}
 </body>
-</html>   
+</html>

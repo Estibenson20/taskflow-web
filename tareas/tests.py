@@ -61,7 +61,7 @@ class ApiTareasTests(TestCase):
         self.usuario = User.objects.create_user(username="ana", password="DevNova2026!")
         self.api = APIClient()
         self.api.force_authenticate(user=self.usuario)
-        self.tarea = Tarea.objects.create(descripcion="Tarea de prueba")
+        self.tarea = Tarea.objects.create(descripcion="Tarea de prueba", creado_por=self.usuario)
         self.url_detalle = f"/api/tareas/{self.tarea.id}/"
 
     def test_listar(self) -> None:
@@ -175,3 +175,4 @@ class PermisosApiTests(TestCase):
             "/api/token/", {"username": "ana", "password": "mala"}, format="json"
         )
         self.assertEqual(respuesta.status_code, 400)
+

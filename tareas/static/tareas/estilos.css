@@ -3,7 +3,7 @@ body {
     font-family: Arial, sans-serif;
     background-color: #f4f6f8;
     color: #222222;
-    max-width: 700px;
+    max-width: 1150px;
     margin: 0 auto;
     padding: 20px;
 }
@@ -204,30 +204,190 @@ button {
     background-color: #dc2626;
 }
 
-/* Sesión de usuario */
-.sesion {
-    margin-top: 8px;
-    font-size: 14px;
-}
-
-.sesion a {
-    color: #fbbf24;
-}
-
-.form-salir {
-    display: inline;
-    margin-left: 8px;
-}
-
-.form-salir button {
-    padding: 4px 10px;
-    font-size: 12px;
-    background-color: #374151;
-}
-
 /* Aviso para visitantes sin sesión */
 .nota {
     color: #555555;
     font-size: 13px;
     font-style: italic;
+}
+
+/* ---------- Proyectos, sprints, prioridad y responsables ---------- */
+.filtros-extra {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: center;
+    margin-bottom: 12px;
+}
+
+.filtros-extra select,
+.formulario select {
+    padding: 6px 10px;
+    border: 1px solid #d1d5db;
+    border-radius: 6px;
+    background: #fff;
+    font-size: 14px;
+}
+
+.opcion {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 14px;
+    cursor: pointer;
+}
+
+.prioridad,
+.chip-sprint {
+    display: inline-block;
+    padding: 2px 8px;
+    border-radius: 10px;
+    font-size: 12px;
+    margin-left: 4px;
+}
+
+.prioridad.alta  { background: #fee2e2; color: #b91c1c; }
+.prioridad.media { background: #fef3c7; color: #92400e; }
+.prioridad.baja  { background: #e0f2fe; color: #075985; }
+
+.chip-sprint {
+    background: #ede9fe;
+    color: #5b21b6;
+}
+
+.responsables {
+    color: #4b5563;
+}
+
+/* Formulario de nueva tarea */
+.formulario {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    max-width: 420px;
+    margin-bottom: 16px;
+}
+
+.formulario fieldset {
+    border: 1px solid #e5e7eb;
+    border-radius: 6px;
+    padding: 8px 12px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.formulario input[type="text"] {
+    padding: 6px 10px;
+    width: 100%;
+    box-sizing: border-box;
+}
+
+.formulario button {
+    align-self: flex-start;
+}
+
+/* Fechas del sprint y tareas ajenas */
+.info-sprint {
+    margin: -8px 0 14px;
+    padding: 6px 10px;
+    background: #ede9fe;
+    color: #5b21b6;
+    border-radius: 6px;
+    font-size: 14px;
+}
+
+.ajena {
+    white-space: nowrap;
+    color: #9ca3af;
+    font-style: italic;
+}
+
+/* Formularios de proyecto y sprint (form.as_div) y mensajes */
+.formulario > div {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.formulario input[type="date"],
+.formulario textarea {
+    padding: 6px 10px;
+    border: 1px solid #d1d5db;
+    border-radius: 6px;
+    font: inherit;
+}
+
+.errorlist {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    color: #b91c1c;
+    font-size: 13px;
+}
+
+.mensaje.success {
+    padding: 8px 12px;
+    background: #dcfce7;
+    color: #166534;
+    border-radius: 6px;
+}
+
+/* ---------- Tabla de tareas ---------- */
+.tabla-contenedor {
+    overflow-x: auto; /* en pantallas pequeñas la tabla se desplaza en vez de romperse */
+}
+
+.tabla-tareas {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 14px;
+}
+
+.tabla-tareas th {
+    text-align: left;
+    padding: 10px 8px;
+    background: #f3f4f6;
+    color: #374151;
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+    border-bottom: 2px solid #e5e7eb;
+    white-space: nowrap;
+}
+
+.tabla-tareas td {
+    padding: 10px 8px;
+    border-bottom: 1px solid #e5e7eb;
+    vertical-align: middle;
+}
+
+/* Las filas de la tabla no usan el diseño flex de la lista anterior */
+tr.tarea {
+    display: table-row;
+}
+
+.tabla-tareas .estado,
+.tabla-tareas .prioridad,
+.tabla-tareas .chip-sprint {
+    margin-left: 0;
+    white-space: nowrap;
+}
+
+.tabla-tareas .col-num {
+    width: 40px;
+    color: #6b7280;
+}
+
+.tabla-tareas .col-fecha,
+.tabla-tareas .acciones {
+    white-space: nowrap;
+}
+
+.tabla-tareas .acciones button:first-child {
+    margin-left: 0;
+}
+
+.vacio {
+    color: #9ca3af;
 }

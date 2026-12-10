@@ -2,7 +2,8 @@
 {% load static %}
 
 {% block content %}
-    <h2>Tareas del sprint</h2>
+    <h2 id="titulo">Tareas del sprint</h2>
+    <p id="info-sprint" class="info-sprint" hidden></p>
 
     <div class="contadores">
         <div class="contador">Total <strong id="total">0</strong></div>
@@ -16,23 +17,64 @@
         <button type="button" class="filtro" data-estado="completada">Completadas</button>
     </div>
 
+    <div class="filtros-extra">
+        <select id="filtro-proyecto">
+            <option value="">Todos los proyectos</option>
+        </select>
+        <select id="filtro-sprint">
+            <option value="">Todos los sprints</option>
+        </select>
+        <select id="filtro-prioridad">
+            <option value="">Todas las prioridades</option>
+            <option value="alta">Alta</option>
+            <option value="media">Media</option>
+            <option value="baja">Baja</option>
+        </select>
+        {% if user.is_authenticated %}
+            <label class="opcion"><input type="checkbox" id="solo-mias"> Solo mis tareas</label>
+        {% endif %}
+    </div>
+
     <input type="search" id="buscador" placeholder="Buscar tarea...">
 
     {% csrf_token %}
 
     <p id="aviso-sesion" class="nota" hidden>Inicia sesión para completar o eliminar tareas.</p>
 
-    <ul id="lista-tareas" data-autenticado="{{ user.is_authenticated|yesno:'si,no' }}">
-        {% for tarea in tareas %}
-            <li class="tarea" data-id="{{ tarea.id }}" data-estado="{{ tarea.estado }}">
-                <div class="info">
-                    <span class="texto">{{ tarea.id }} - {{ tarea.descripcion }}</span>
-                    <span class="estado {{ tarea.estado }}">{{ tarea.get_estado_display }}</span>
-                    <small>{{ tarea.creado_en|date:"d/m/Y H:i" }}</small>
-                </div>
-            </li>
-        {% endfor %}
-    </ul>
+    <div class="tabla-contenedor">
+        <table class="tabla-tareas">
+            <thead>
+                <tr>
+                    <th class="col-num">#</th>
+                    <th>Descripción</th>
+                    <th>Estado</th>
+                    <th>Prioridad</th>
+                    <th>Sprint</th>
+                    <th>Responsables</th>
+                    <th>Creada por</th>
+                    <th>Fecha</th>
+                    <th>Acciones</th>
+                </tr>
+            </thead>
+            <tbody id="lista-tareas"
+                   data-autenticado="{{ user.is_authenticated|yesno:'si,no' }}"
+                   data-usuario="{{ user.username }}">
+                {% for tarea in tareas %}
+                    <tr class="tarea" data-id="{{ tarea.id }}" data-estado="{{ tarea.estado }}">
+                        <td class="col-num">{{ tarea.id }}</td>
+                        <td class="texto">{{ tarea.descripcion }}</td>
+                        <td><span class="estado {{ tarea.estado }}">{{ tarea.get_estado_display }}</span></td>
+                        <td><span class="prioridad {{ tarea.prioridad }}">{{ tarea.get_prioridad_display }}</span></td>
+                        <td>{{ tarea.sprint|default:"—" }}</td>
+                        <td>—</td>
+                        <td>{{ tarea.creado_por|default:"—" }}</td>
+                        <td class="col-fecha">{{ tarea.creado_en|date:"d/m/Y H:i" }}</td>
+                        <td></td>
+                    </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
     <p id="sin-resultados" hidden>No hay tareas para mostrar.</p>
 {% endblock %}
 

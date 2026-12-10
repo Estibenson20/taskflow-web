@@ -1,7 +1,7 @@
 {
   "info": {
-    "name": "TaskFlow Secure 4.0 - API",
-    "description": "Pruebas de la API REST de TaskFlow. Ejecutar en orden (Run collection). Requiere el usuario de prueba ana / DevNova2026!.",
+    "name": "TaskFlow Secure 5.0 - API",
+    "description": "Pruebas de la API REST de TaskFlow. Ejecutar en orden (Run collection). Requiere dos usuarios normales (no administradores): ana / DevNova2026! y luis / DevNova2026! (ver README, sección 9).",
     "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
   },
   "variable": [
@@ -24,6 +24,30 @@
     {
       "key": "clave",
       "value": "DevNova2026!"
+    },
+    {
+      "key": "usuario2",
+      "value": "luis"
+    },
+    {
+      "key": "clave2",
+      "value": "DevNova2026!"
+    },
+    {
+      "key": "token2",
+      "value": ""
+    },
+    {
+      "key": "proyecto_id",
+      "value": ""
+    },
+    {
+      "key": "sprint_id",
+      "value": ""
+    },
+    {
+      "key": "tarea_sprint_id",
+      "value": ""
     }
   ],
   "item": [
@@ -501,6 +525,423 @@
                 "type": "text/javascript",
                 "exec": [
                   "pm.test(\"Responde 404\", function () { pm.response.to.have.status(404); });"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "6. Proyectos, sprints y prioridad",
+      "item": [
+        {
+          "name": "Crear proyecto",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Token {{token}}"
+              }
+            ],
+            "url": "{{base_url}}/api/proyectos/",
+            "body": {
+              "mode": "raw",
+              "raw": "{\"nombre\": \"Proyecto Postman\", \"descripcion\": \"Creado desde la colección\"}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Responde 201\", function () { pm.response.to.have.status(201); });",
+                  "pm.collectionVariables.set(\"proyecto_id\", pm.response.json().id);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Crear sprint del proyecto",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Token {{token}}"
+              }
+            ],
+            "url": "{{base_url}}/api/sprints/",
+            "body": {
+              "mode": "raw",
+              "raw": "{\"nombre\": \"Sprint Postman\", \"fecha_inicio\": \"2027-01-04\", \"fecha_fin\": \"2027-01-15\", \"proyecto\": {{proyecto_id}}}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Responde 201\", function () { pm.response.to.have.status(201); });",
+                  "const s = pm.response.json();",
+                  "pm.collectionVariables.set(\"sprint_id\", s.id);",
+                  "pm.test(\"Pertenece al proyecto\", function () { pm.expect(s.proyecto).to.eql(Number(pm.collectionVariables.get(\"proyecto_id\"))); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Sprint con fechas invertidas",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Token {{token}}"
+              }
+            ],
+            "url": "{{base_url}}/api/sprints/",
+            "body": {
+              "mode": "raw",
+              "raw": "{\"nombre\": \"Sprint malo\", \"fecha_inicio\": \"2027-01-15\", \"fecha_fin\": \"2027-01-04\"}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Responde 400\", function () { pm.response.to.have.status(400); });",
+                  "pm.test(\"Explica el error en fecha_fin\", function () { pm.expect(pm.response.json()).to.have.property(\"fecha_fin\"); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Crear tarea en el sprint (prioridad y responsables)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Token {{token}}"
+              }
+            ],
+            "url": "{{base_url}}/api/tareas/",
+            "body": {
+              "mode": "raw",
+              "raw": "{\"descripcion\": \"Tarea del sprint desde Postman\", \"prioridad\": \"alta\", \"sprint\": {{sprint_id}}, \"responsables\": [\"{{usuario}}\"]}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Responde 201\", function () { pm.response.to.have.status(201); });",
+                  "const t = pm.response.json();",
+                  "pm.collectionVariables.set(\"tarea_sprint_id\", t.id);",
+                  "pm.test(\"Guarda sprint, prioridad y responsables\", function () { pm.expect(t.sprint_nombre).to.eql(\"Sprint Postman\"); pm.expect(t.prioridad).to.eql(\"alta\"); pm.expect(t.responsables).to.eql([pm.collectionVariables.get(\"usuario\")]); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Filtrar por sprint y prioridad",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Token {{token}}"
+              }
+            ],
+            "url": "{{base_url}}/api/tareas/?sprint={{sprint_id}}&prioridad=alta"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Responde 200\", function () { pm.response.to.have.status(200); });",
+                  "pm.test(\"Solo tareas de ese sprint y prioridad alta\", function () { const l = pm.response.json(); pm.expect(l.length).to.be.above(0); l.forEach(t => { pm.expect(t.sprint).to.eql(Number(pm.collectionVariables.get(\"sprint_id\"))); pm.expect(t.prioridad).to.eql(\"alta\"); }); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Mis tareas (responsable)",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Token {{token}}"
+              }
+            ],
+            "url": "{{base_url}}/api/tareas/?responsable={{usuario}}"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Responde 200\", function () { pm.response.to.have.status(200); });",
+                  "pm.test(\"Todas tienen al usuario como responsable\", function () { pm.response.json().forEach(t => pm.expect(t.responsables).to.include(pm.collectionVariables.get(\"usuario\"))); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Prioridad inválida",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Token {{token}}"
+              }
+            ],
+            "url": "{{base_url}}/api/tareas/",
+            "body": {
+              "mode": "raw",
+              "raw": "{\"descripcion\": \"Prioridad rara\", \"prioridad\": \"urgentisima\"}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Responde 400\", function () { pm.response.to.have.status(400); });"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "7. Permisos por dueño",
+      "item": [
+        {
+          "name": "Obtener token del segundo usuario",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{base_url}}/api/token/",
+            "body": {
+              "mode": "raw",
+              "raw": "{\"username\": \"{{usuario2}}\", \"password\": \"{{clave2}}\"}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Responde 200\", function () { pm.response.to.have.status(200); });",
+                  "pm.collectionVariables.set(\"token2\", pm.response.json().token);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Otro usuario puede VER la tarea",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Token {{token2}}"
+              }
+            ],
+            "url": "{{base_url}}/api/tareas/{{tarea_sprint_id}}/"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Responde 200\", function () { pm.response.to.have.status(200); });",
+                  "pm.test(\"Pero la API le indica que no puede modificarla ni eliminarla\", function () { const t = pm.response.json(); pm.expect(t.puede_modificar).to.eql(false); pm.expect(t.puede_eliminar).to.eql(false); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Otro usuario NO puede completarla",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Token {{token2}}"
+              }
+            ],
+            "url": "{{base_url}}/api/tareas/{{tarea_sprint_id}}/",
+            "body": {
+              "mode": "raw",
+              "raw": "{\"estado\": \"completada\"}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Responde 403\", function () { pm.response.to.have.status(403); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Otro usuario NO puede eliminarla",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Token {{token2}}"
+              }
+            ],
+            "url": "{{base_url}}/api/tareas/{{tarea_sprint_id}}/"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Responde 403\", function () { pm.response.to.have.status(403); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "La dueña sí puede eliminarla",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Token {{token}}"
+              }
+            ],
+            "url": "{{base_url}}/api/tareas/{{tarea_sprint_id}}/"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Responde 204\", function () { pm.response.to.have.status(204); });"
                 ]
               }
             }
